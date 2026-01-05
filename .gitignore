@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Env and secrets
+.env
+config/service-account-key-file.json
+
+# Data: input media and generated outputs (kept locally only)
+_data/input/**
+_data/output/**
+!_data/input/.gitkeep
+!_data/output/.gitkeep
+
+# Caches / logs
+*.log
+.cache/
+**/.cache/
+nohup.out
+
+# Model/cache artifacts (common)
+huggingface/
+checkpoints/
+runs/
+

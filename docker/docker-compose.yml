@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  tts:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      # Mount the entire project for development
+      - ..:/app
+      # Specifically mount code directories to ensure they override copied files
+      - ../services:/app/services
+      - ../main.py:/app/main.py
+      - ../requirements.txt:/app/requirements.txt
+      # Mount config and data directories
+      - ../config:/app/config
+      - ../_data:/app/_data
+      # Cache for models
+      - model_cache:/root/.cache/huggingface
+    environment:
+      - GOOGLE_CLOUD_API_KEY=/app/config/service-account-key-file.json
+      - COQUI_TOS_AGREED=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  model_cache:  # Named volume for model cache 
